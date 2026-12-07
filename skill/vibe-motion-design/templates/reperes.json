@@ -1,0 +1,16 @@
+{
+  "duree": 8.6,
+  "sortie": "sortie/mix.m4a",
+  "video_finale": "sortie/final.mp4",
+  "dossier_sons": "sons",
+  "voix": {"fichier": "medias/voix.mp3", "decalage": 0.6, "gain": 1.0},
+  "musique": {"fichier": "medias/musique.mp3", "gain": 0.2, "fondu_entree": 1.0, "fondu_sortie": 2.0, "ducking": true},
+  "sons": [
+    {"t": 1.65, "fichier": "pop-02.mp3", "gain": 0.35},
+    {"t": 2.65, "fichier": "whoosh-02.mp3", "gain": 0.3},
+    {"t": 3.75, "fichier": "swipe-01.mp3", "gain": 0.22},
+    {"t": 5.45, "fichier": "clic-01.mp3", "gain": 0.4},
+    {"t": 5.55, "fichier": "whoosh-03.mp3", "gain": 0.3, "aligner": "pic"},
+    {"t": 7.2, "fichier": "notif-02.mp3", "gain": 0.25, "duree_max": 1.8}
+  ]
+}
