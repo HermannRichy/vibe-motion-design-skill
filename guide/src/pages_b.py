@@ -214,26 +214,21 @@ def p28():
 
 def p29():
     comps = [("Carte photo", "Coins arrondis, ombre douce, zoom lent (Ken Burns).", "photo"), ("Puce", "Icône et texte court, apparition en back.out.", "tag"),
-             ("Téléphone 3D", "Rotation légère, écran reconstruit de l'app.", "device-mobile"), ("Compteur", "Chiffre qui monte avec une police à chiffres.", "123"),
+             ("Téléphone 3D", "Rotation légère, écran reconstruit de l'app.", "device-mobile"), ("Compteur", "Chiffre qui monte avec une police à chiffres.", "numbers"),
              ("Courbe dessinée", "Graphique qui se trace de gauche à droite.", "chart-line"), ("Conversation", "Trois points qui pulsent, puis la bulle.", "messages"),
              ("Ticket", "Reçu qui se déroule de haut en bas.", "receipt"), ("Appel à l'action", "Bouton final, adresse du site bien visible.", "click")]
     cc = "".join(f'<div class="card dk" style="padding:13px;display:flex;gap:10px">{icon(ic,20,C)}<div><div class="syne" style="font-weight:700;font-size:12px">{t}</div><p style="font-size:10.2px;margin-top:2px">{d}</p></div></div>' for t, d, ic in comps)
-    def subst(style):
-        base = "font-weight:800;font-size:17px;line-height:1.15;text-align:center"
-        if style == "carte":
-            return f'<div style="background:{W};color:#000;border-radius:10px;padding:8px 10px;{base}">Ton budget, enfin <span style="color:{O}">sous contrôle.</span></div>'
-        if style == "contour":
-            sh = ",".join(f"{2*math.cos(a*math.pi/8):.1f}px {2*math.sin(a*math.pi/8):.1f}px 0 #000" for a in range(16))
-            return f'<div style="color:#fff;text-shadow:{sh};{base}">Ton budget, enfin <span style="color:{O}">sous contrôle.</span></div>'
-        return f'<div style="color:#000;{base}">Ton budget, enfin <span style="background:{O};padding:0 4px;border-radius:4px">sous contrôle.</span></div>'
-    sb = [("Carte", "#2A2A2A", "carte"), ("Contour", "linear-gradient(135deg,#3a5a5b,#7a5a3a)", "contour"), ("Surligné", "#F2EFE8", "surligne")]
-    sc = "".join(f'<div><div style="height:120px;border-radius:14px;background:{bg};display:flex;align-items:center;justify-content:center;padding:12px">{subst(s)}</div><div class="syne" style="font-weight:700;font-size:12px;margin-top:8px">{t}</div></div>' for t, bg, s in sb)
+    def frame(words, active, bg="#0B0B0B", act=O):
+        ws = "".join(f'<span style="display:inline-block;margin:0 4px;color:{act if i==active else ("#F5F5F3" if i<active else "#F5F5F300")};transform:scale({1.08 if i==active else 1})">{w}</span>' for i, w in enumerate(words))
+        return f'<div style="height:120px;border-radius:14px;background:{bg};border:1px solid #262626;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden">{ws}</div>'
+    seq3 = [(["Ton", "budget,"], 1, "Le mot dit passe en couleur"), (["enfin", "sous", "contrôle."], 1, "Expression par expression"), (["enfin", "sous", "contrôle."], 2, "Mot clé : reste en accent")]
+    sc = "".join(f'<div>{frame(w, a)}<div class="syne" style="font-weight:700;font-size:12px;margin-top:8px">{t}</div></div>' for w, a, t in seq3)
     inner = f'''{head("Module 06 · Composants", "Les briques<br>du kit", "Le kit fournit des composants prêts, toujours habillés aux couleurs et aux polices de la DA validée.")}
  <div class="grid2" style="gap:8px;margin-top:14px">{cc}</div>
- <h3>Trois styles de sous-titres</h3>
- <div class="grid3">{sc}</div>
+ <h3>Sous-titres dynamiques</h3>
+ <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">{sc}</div>
  <div class="grid2" style="margin-top:14px">
-  <div class="card or" style="padding:15px"><div class="syne" style="font-weight:800;font-size:13px">Mot par mot</div><p style="font-size:10.8px;margin-top:3px">Chaque mot apparaît quand il est prononcé. Les mots clés prennent la couleur d'accent.</p></div>
+  <div class="card or" style="padding:15px"><div class="syne" style="font-weight:800;font-size:13px">Sans fond, sans bloc</div><p style="font-size:10.8px;margin-top:3px">2 à 3 mots à la fois, chaque mot arrive quand il est dit, le mot prononcé change de couleur. Badges et étiquettes toujours sur une ligne.</p></div>
   <div class="card dk" style="padding:15px"><div class="syne" style="font-weight:800;font-size:13px">Les pièges</div><p style="font-size:10.8px;margin-top:3px">Plus de 3 éléments qui bougent ensemble, rebonds exagérés, texte qui reste moins de 1,2 s.</p></div>
  </div>'''
     return page(inner, 29, "Module 06 · Transitions et raccords")
