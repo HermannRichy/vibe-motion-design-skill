@@ -51,7 +51,12 @@
 
 ## Sous-titres
 
-Gérés par le moteur à partir de `timing.js` : chaque mot apparaît à son instant (opacité, montée, échelle en back.out), jamais en avance. Styles : `carte`, `contour` (blanc à contour noir en ombres sur 16 directions, jamais `-webkit-text-stroke` avec une police variable), `surligne`. Position et nombre de mots par ligne dans `design.js` (`sousTitres`). Les mots clés (*ainsi* dans le script) prennent la couleur d'accent.
+Gérés par le moteur à partir de `timing.js` : chaque mot apparaît à son instant (opacité, montée, échelle en back.out), jamais en avance.
+
+- **`dynamique` (par défaut)** : aucun fond, aucun bloc. Le texte arrive expression par expression (`motsParGroupe`, 3 par défaut, coupure sur la ponctuation). Le mot en train d'être dit prend la couleur active (suivi de couleur) et grossit légèrement ; les mots clés restent en couleur d'accent une fois dits. Couleurs pilotables par variables CSS sur `#subs` : `--sub-base`, `--sub-active`, `--sub-key` (à changer sur un fond orange, par exemple `tl.set("#subs", {"--sub-active": "#000"}, t)`).
+- `carte`, `contour` (blanc à contour noir en ombres sur 16 directions, jamais `-webkit-text-stroke` avec une police variable), `surligne` : à n'utiliser que si l'utilisateur le demande.
+
+Position et taille des groupes dans `design.js` (`sousTitres`). Les mots clés s'écrivent *ainsi* dans le script.
 
 ## Mouvement continu
 

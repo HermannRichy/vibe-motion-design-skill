@@ -57,10 +57,10 @@
       const n = t.content.firstElementChild; parent.appendChild(n); return n;
     },
     // icone de bibliotheque (scene/icons.js genere par scripts/icons.mjs)
-    // V.icon("wallet") (taille du texte) ou V.icon("wallet", V.px(46))
-    icon(name, size, cls = "ico") {
+    // V.icon("wallet") (taille du texte), V.icon("wallet", V.px(46)) ou V.icon("wallet", V.px(46), "#FF5B23")
+    icon(name, size, color, cls = "ico") {
       const svg = (window.ICONS || {})[name];
-      const st = size ? ` style="width:${size};height:${size}"` : "";
+      const st = size || color ? ` style="${size ? `width:${size};height:${size};` : ""}${color ? `color:${color};` : ""}"` : "";
       if (!svg) { console.warn("icone absente :", name, "(lancer scripts/icons.mjs)"); return `<span class="${cls}"${st}></span>`; }
       return `<span class="${cls}"${st}>${svg}</span>`;
     },
@@ -77,44 +77,62 @@
   window.V = V;
 
   // ---------- sous-titres mot par mot ----------
-  const ST = Object.assign({ style: "carte", position: 0.74, motsParLigne: orient === "portrait" ? 4 : 7, lignes: 2 }, D.sousTitres || {});
+  const ST = Object.assign({ style: "dynamique", position: 0.72, motsParGroupe: 3, motsParLigne: orient === "portrait" ? 4 : 7, lignes: 2 }, D.sousTitres || {});
   const subRoot = document.getElementById("subs");
   const pages = [];
   function buildSubs() {
     const T = window.TIMING; if (!T || ST.style === "aucun") return;
     subRoot.className = "subs style-" + ST.style;
     subRoot.style.top = ST.position * 100 + "%";
-    const per = ST.motsParLigne * ST.lignes;
-    T.phrases.forEach((p, pi) => {
-      for (let i = 0; i < p.mots.length; i += per) {
-        const mots = p.mots.slice(i, i + per);
+    const dyn = ST.style === "dynamique";
+    const per = dyn ? (ST.motsParGroupe || 3) : ST.motsParLigne * ST.lignes;
+    T.phrases.forEach((p) => {
+      // groupes : au plus `per` mots, coupure sur la ponctuation (expression par expression)
+      const groups = []; let cur = [];
+      p.mots.forEach((w) => { cur.push(w); if (cur.length >= per || /[,.;:!?…]$/.test(w.m)) { groups.push(cur); cur = []; } });
+      if (cur.length) groups.push(cur);
+      groups.forEach((mots) => {
         const box = document.createElement("div"); box.className = "sub-page";
         const inner = document.createElement("div"); inner.className = "sub-inner"; box.appendChild(inner);
         const spans = mots.map((w) => {
           const s = document.createElement("span"); s.className = "w" + (w.cle ? " key" : ""); s.textContent = w.m;
-          inner.appendChild(s); inner.appendChild(document.createTextNode(" ")); return s;
+          inner.appendChild(s); return s;
         });
         subRoot.appendChild(box);
-        pages.push({ box, spans, mots, debut: mots[0].debut, fin: mots[mots.length - 1].fin, pi });
-      }
+        pages.push({ box, spans, mots, debut: mots[0].debut, fin: mots[mots.length - 1].fin });
+      });
     });
-    pages.forEach((pg, k) => { const n = pages[k + 1]; pg.hide = n ? Math.min(n.debut, pg.fin + 0.6) : pg.fin + 0.6; });
+    pages.forEach((pg, k) => { const n = pages[k + 1]; pg.hide = n ? Math.min(n.debut, pg.fin + 0.5) : pg.fin + 0.6; });
   }
   function drawSubs(t) {
+    const dyn = ST.style === "dynamique";
+    if (!drawSubs.ends) { // fin « active » d'un mot = début du mot suivant (jamais deux mots actifs)
+      const all = pages.flatMap((pg) => pg.mots); drawSubs.ends = new Map();
+      all.forEach((w, i) => drawSubs.ends.set(w, Math.min(w.fin + 0.04, all[i + 1] ? all[i + 1].debut - 0.01 : w.fin + 0.3)));
+    }
     for (const pg of pages) {
       const on = t >= pg.debut - 0.12 && t < pg.hide;
       pg.box.style.visibility = on ? "visible" : "hidden";
       if (!on) continue;
-      const pin = V.io(V.sg(t, pg.debut - 0.12, pg.debut + 0.08)), pout = V.io(V.sg(t, pg.hide - 0.12, pg.hide));
-      pg.box.style.opacity = Math.min(pin, 1 - pout);
-      pg.box.style.transform = `translateY(${(1 - pin) * 18 * u}px)`;
+      const pout = V.io(V.sg(t, pg.hide - 0.1, pg.hide));
+      if (dyn) {
+        pg.box.style.opacity = 1 - pout;
+        pg.box.style.transform = `translateY(${-pout * 30 * u}px) scale(${1 - 0.04 * pout})`;
+      } else {
+        const pin = V.io(V.sg(t, pg.debut - 0.12, pg.debut + 0.08));
+        pg.box.style.opacity = Math.min(pin, 1 - pout);
+        pg.box.style.transform = `translateY(${(1 - pin) * 18 * u}px)`;
+      }
       pg.spans.forEach((s, i) => {
         const w = pg.mots[i];
         const p = V.sg(t, w.debut - 0.04, w.debut + 0.16); // jamais en avance sur la voix
-        const e = V.ob(p, 1.6);
-        s.style.opacity = V.io(V.sg(t, w.debut - 0.04, w.debut + 0.08));
-        s.style.transform = `translateY(${(1 - e) * 22 * u}px) scale(${0.86 + 0.14 * e})`;
+        const e = V.ob(p, 1.7);
+        s.style.opacity = V.io(V.sg(t, w.debut - 0.04, w.debut + 0.06));
+        const active = t >= w.debut - 0.02 && t < drawSubs.ends.get(w);
+        const boost = dyn && active ? 1.08 : 1;
+        s.style.transform = `translateY(${(1 - e) * (dyn ? 36 : 22) * u}px) scale(${(0.8 + 0.2 * e) * boost})`;
         s.classList.toggle("said", t >= w.debut);
+        s.classList.toggle("active", active);
       });
     }
   }

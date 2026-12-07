@@ -50,7 +50,7 @@
   .sub-page { position: absolute; left: 7%; right: 7%; display: flex; justify-content: center; transform-origin: 50% 0; }
   .sub-inner { text-align: center; font-family: var(--police-texte); font-weight: 800; font-size: calc(var(--u) * 64); line-height: 1.12; letter-spacing: -0.01em; }
   body.paysage .sub-inner { font-size: calc(var(--u) * 54); }
-  .w { display: inline-block; will-change: transform, opacity; }
+  .w { display: inline-block; will-change: transform, opacity; white-space: nowrap; margin: 0 .19em; }
   /* style carte : bloc clair, mots cles en accent */
   .style-carte .sub-inner { background: var(--surface); color: var(--encre); padding: .32em .6em .38em; border-radius: calc(var(--u) * 26); box-shadow: 0 20px 40px -18px rgba(0,0,0,.3); }
   .style-carte .key { color: var(--accent); }
@@ -64,6 +64,13 @@
   .style-surligne .sub-inner { color: var(--encre); }
   .style-surligne .key { background: var(--accent); color: var(--surface); padding: 0 .18em; border-radius: .18em; }
 
+  /* style dynamique (par défaut) : sans fond, expression par expression, suivi de couleur sur le mot dit */
+  .style-dynamique { --sub-base: #FFFFFF; --sub-active: var(--accent); --sub-key: var(--accent); }
+  .style-dynamique .sub-inner { font-family: var(--police-texte); font-weight: 900; font-size: calc(var(--u) * 84); line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap;
+    color: var(--sub-base); text-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 24) rgba(0,0,0,.45); }
+  .style-dynamique .w { transform-origin: 50% 80%; }
+  .style-dynamique .w.said.key { color: var(--sub-key); }
+  .style-dynamique .w.active { color: var(--sub-active); }
   .guides i { position: absolute; left: 0; right: 0; background: rgba(255,0,80,.18); outline: 2px dashed rgba(255,0,80,.6); z-index: 99; }
 </style>
 </head>

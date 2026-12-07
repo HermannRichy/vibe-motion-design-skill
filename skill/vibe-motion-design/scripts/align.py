@@ -68,7 +68,7 @@ def words_of(text):
     out = []
     for tok in text.split(" "):
         key = tok.startswith("*") or tok.endswith("*") or "*" in tok
-        out.append({"m": tok.replace("*", ""), "cle": key})
+        out.append({"m": tok.replace("*", ""), "cle": False})
     # un mot cle peut couvrir plusieurs mots : *mot1 mot2*
     inside = False
     for w, tok in zip(out, text.split(" ")):
@@ -76,7 +76,7 @@ def words_of(text):
             inside = True
         if inside:
             w["cle"] = True
-        if tok.endswith("*"):
+        if tok.rstrip(",.;:!?…»\"'").endswith("*"):
             inside = False
     return out
 

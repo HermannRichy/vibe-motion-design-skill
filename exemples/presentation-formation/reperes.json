@@ -1,0 +1,203 @@
+{
+ "duree": 31.37,
+ "sortie": "sortie/mix.m4a",
+ "video_finale": "sortie/Vibe-Motion-Design-Presentation.mp4",
+ "dossier_sons": "sons",
+ "voix": {
+  "fichier": "medias/voix.mp3",
+  "decalage": 0.6,
+  "gain": 1.0
+ },
+ "sons": [
+  {
+   "t": 0.12,
+   "fichier": "whoosh-02.mp3",
+   "gain": 0.18
+  },
+  {
+   "t": 1.398,
+   "fichier": "impact-02.mp3",
+   "gain": 0.26,
+   "duree_max": 1.4
+  },
+  {
+   "t": 2.756,
+   "fichier": "clic-01.mp3",
+   "gain": 0.35
+  },
+  {
+   "t": 3.348,
+   "fichier": "swipe-01.mp3",
+   "gain": 0.3
+  },
+  {
+   "t": 3.774,
+   "fichier": "whoosh-02.mp3",
+   "gain": 0.22
+  },
+  {
+   "t": 4.637,
+   "fichier": "papier-01.mp3",
+   "gain": 0.32,
+   "duree_max": 0.6
+  },
+  {
+   "t": 5.262,
+   "fichier": "papier-01.mp3",
+   "gain": 0.32,
+   "duree_max": 0.6
+  },
+  {
+   "t": 6.188,
+   "fichier": "papier-01.mp3",
+   "gain": 0.32,
+   "duree_max": 0.6
+  },
+  {
+   "t": 6.709,
+   "fichier": "pop-02.mp3",
+   "gain": 0.32
+  },
+  {
+   "t": 7.397,
+   "fichier": "whoosh-01.mp3",
+   "gain": 0.3,
+   "aligner": "pic",
+   "duree_max": 1.6
+  },
+  {
+   "t": 7.584,
+   "fichier": "clic-02.mp3",
+   "gain": 0.25
+  },
+  {
+   "t": 10.192,
+   "fichier": "pop-03.mp3",
+   "gain": 0.28
+  },
+  {
+   "t": 10.761,
+   "fichier": "pop-03.mp3",
+   "gain": 0.25
+  },
+  {
+   "t": 11.161,
+   "fichier": "pop-01.mp3",
+   "gain": 0.28
+  },
+  {
+   "t": 12.322,
+   "fichier": "whoosh-03.mp3",
+   "gain": 0.25,
+   "duree_max": 1.4
+  },
+  {
+   "t": 13.128,
+   "fichier": "clic-03.mp3",
+   "gain": 0.3
+  },
+  {
+   "t": 13.834,
+   "fichier": "clic-03.mp3",
+   "gain": 0.3
+  },
+  {
+   "t": 14.411,
+   "fichier": "declencheur-03.mp3",
+   "gain": 0.32
+  },
+  {
+   "t": 15.88,
+   "fichier": "swipe-02.mp3",
+   "gain": 0.22,
+   "duree_max": 0.8
+  },
+  {
+   "t": 17.115,
+   "fichier": "pop-02.mp3",
+   "gain": 0.2
+  },
+  {
+   "t": 17.275,
+   "fichier": "pop-02.mp3",
+   "gain": 0.2
+  },
+  {
+   "t": 17.435,
+   "fichier": "pop-02.mp3",
+   "gain": 0.2
+  },
+  {
+   "t": 17.595,
+   "fichier": "pop-02.mp3",
+   "gain": 0.2
+  },
+  {
+   "t": 18.558,
+   "fichier": "whoosh-01.mp3",
+   "gain": 0.24,
+   "aligner": "pic",
+   "duree_max": 1.6
+  },
+  {
+   "t": 21.092,
+   "fichier": "notif-02.mp3",
+   "gain": 0.2,
+   "duree_max": 1.2
+  },
+  {
+   "t": 22.791,
+   "fichier": "montee-04.mp3",
+   "gain": 0.16,
+   "aligner": "pic",
+   "duree_max": 2.5
+  },
+  {
+   "t": 23.029,
+   "fichier": "whoosh-02.mp3",
+   "gain": 0.24
+  },
+  {
+   "t": 23.435,
+   "fichier": "pop-03.mp3",
+   "gain": 0.22
+  },
+  {
+   "t": 24.007,
+   "fichier": "pop-03.mp3",
+   "gain": 0.22
+  },
+  {
+   "t": 24.683,
+   "fichier": "pop-03.mp3",
+   "gain": 0.22
+  },
+  {
+   "t": 25.5,
+   "fichier": "pop-03.mp3",
+   "gain": 0.22
+  },
+  {
+   "t": 25.968,
+   "fichier": "papier-01.mp3",
+   "gain": 0.35,
+   "duree_max": 1
+  },
+  {
+   "t": 27.354,
+   "fichier": "whoosh-03.mp3",
+   "gain": 0.28,
+   "duree_max": 1.4
+  },
+  {
+   "t": 29.552,
+   "fichier": "piece-01.mp3",
+   "gain": 0.32
+  },
+  {
+   "t": 29.675,
+   "fichier": "clic-02.mp3",
+   "gain": 0.3
+  }
+ ]
+}

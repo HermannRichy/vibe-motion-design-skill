@@ -27,5 +27,5 @@ window.DESIGN = {
   forme: { rayon: 28, rayonPetit: 14, ombre: "" },
   icones: { bibliotheque: "", style: "", trait: 1.75 }, // tabler | phosphor | lucide
   mouvement: "",    // vif | equilibre | pose
-  sousTitres: { style: "carte", position: 0.76 }, // carte | contour | surligne | aucun
+  sousTitres: { style: "dynamique", position: 0.72, motsParGroupe: 3 }, // dynamique | carte | contour | surligne | aucun
 };

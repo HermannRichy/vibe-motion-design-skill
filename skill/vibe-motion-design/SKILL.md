@@ -37,6 +37,8 @@ Tu produis une vidéo de qualité agence pour quelqu'un qui ne sait pas coder. L
 - Bruitages réels CC0 (bibliothèque `assets/sons` ou Openverse/Freesound). Jamais de sons synthétiques générés, jamais les mêmes sons que tout le monde.
 - Contenu réel : vrais libellés, vrais prix, vrais noms de l'app. Jamais de « Lorem ipsum », de faux logos ou de chiffres génériques.
 - Une couleur d'accent, deux polices au maximum (plus une mono pour les chiffres), beaucoup d'espace.
+- Badges, puces, étiquettes et boutons tiennent toujours sur une seule ligne (`white-space: nowrap`) : si le texte ne rentre pas, on réduit la taille ou on élargit, jamais de retour à la ligne.
+- Sous-titres dynamiques par défaut : sans fond ni bloc, expression par expression (2 à 3 mots), chaque mot apparaît quand il est dit et le mot prononcé change de couleur (suivi de couleur). Sur un fond de la couleur d'accent, changer la couleur active (`--sub-active`).
 - Pas de formules creuses dans le script (« révolutionnez », « dans un monde où », « plongez dans »).
 - Tout ce qui est fixe bouge un peu (grain, léger balancement), mais rien ne bouge sans raison.
 
