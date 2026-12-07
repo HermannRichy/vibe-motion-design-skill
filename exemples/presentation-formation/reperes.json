@@ -199,5 +199,13 @@
    "fichier": "clic-02.mp3",
    "gain": 0.3
   }
- ]
+ ],
+ "musique": {
+  "fichier": "medias/musique.mp3",
+  "gain": 0.13,
+  "fondu_entree": 0.3,
+  "fondu_sortie": 2.0,
+  "ducking": true,
+  "debut_dans_fichier": 1.69
+ }
 }

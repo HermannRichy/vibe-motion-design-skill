@@ -39,6 +39,6 @@ Le kit ne contient pas de musiques : chaque vidéo a la sienne, choisie selon le
 
 ## Mixage final
 
-`python3 scripts/mix.py reperes.json --video sortie/video.mp4` : traitement en flottant, fondu de 4 ms sur chaque son, voix décalée (0,6 s par défaut), musique sous la voix, limiteur à 0,9, AAC 192k, assemblage sans réencoder l'image.
+`python3 scripts/mix.py reperes.json --video sortie/video.mp4` : traitement en flottant, fondu de 4 ms sur chaque son, voix décalée (0,6 s par défaut), musique sous la voix, volume final normalisé à -14 LUFS (la norme des réseaux sociaux), limiteur à 0,9, AAC 192k, assemblage sans réencoder l'image.
 
 Contrôle : `audio_check.py sortie/mix.m4a` ne doit signaler aucun écrêtage.

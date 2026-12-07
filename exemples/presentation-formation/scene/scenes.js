@@ -142,7 +142,9 @@ window.buildScenes = function (V) {
       ${[["Courses", "312", 1], ["Transport", "86", .6], ["Loisirs", "128", .35]].map(([n, v, o]) => `<div style="display:flex;justify-content:space-between;align-items:center;background:${p.s};border-radius:${P(22)};padding:${P(26)} ${P(26)};margin-top:${P(16)};font-family:Satoshi;font-weight:700;font-size:${P(32)}"><span style="display:flex;align-items:center;gap:${P(16)}"><i style="width:${P(30)};height:${P(30)};border-radius:${P(9)};background:${p.a};opacity:${o}"></i>${n}</span><span style="font-family:${p.font}">${v} €</span></div>`).join("")}
       <div style="position:absolute;left:${P(40)};right:${P(40)};bottom:${P(44)};height:${P(110)};border-radius:999px;background:${p.a};color:${i === 2 ? "#000" : "#fff"};display:flex;align-items:center;justify-content:center;font-family:Satoshi;font-weight:800;font-size:${P(34)}">Ajouter une dépense</div></div>`, scr));
   const swatches = el(`<div style="position:absolute;left:${P(215)};top:${P(1215)};display:flex;gap:${P(18)}">${[B, "#1B1B1B", W, O, C].map((c) => `<i style="width:${P(115)};height:${P(115)};border-radius:${P(28)};background:${c};border:${P(2)} solid #333"></i>`).join("")}</div>`, s4);
-  const pLabel = el(`<div style="position:absolute;left:0;right:0;top:${P(150)};text-align:center;font-size:${P(28)};font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:${G}"><span class="pl">Par défaut</span></div>`, s4);
+  const pLabel = el(`<div style="position:absolute;left:0;right:0;top:${P(150)};height:${P(40)};font-size:${P(28)};font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:${G}">
+      ${["Par défaut", "Papier", "Nuit · validée"].map((t) => `<span class="pl" style="position:absolute;left:0;right:0;text-align:center;white-space:nowrap">${t}</span>`).join("")}</div>`, s4);
+  const pls = V.$$(".pl", pLabel);
   tl.fromTo(phone, { y: P(500), rotateX: 30, rotateY: -14, autoAlpha: 0 }, { y: 0, rotateX: 0, rotateY: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" }, tDA + 0.15);
   tl.from(swatches.children, { scale: 0, duration: 0.4, ease: "back.out(1.8)", stagger: 0.06 }, tDA + 0.55);
   tl.from(pLabel, { autoAlpha: 0, duration: 0.3 }, tDA + 0.4);
@@ -153,7 +155,12 @@ window.buildScenes = function (V) {
     tl.fromTo(screens[i], { clipPath: "inset(0 0 100% 0)", autoAlpha: 1 }, { clipPath: "inset(0 0 0% 0)", duration: 0.5, ease: "power3.inOut" }, t);
     tl.call(() => {}, [], t);
   });
-  V.loop((t) => { V.$(".pl", pLabel).textContent = t < tP1 + 0.25 ? "Par défaut" : t < tP2 + 0.25 ? "Papier" : "Nuit · validée"; });
+  // les étiquettes se croisent en fondu (pas de changement de texte brutal)
+  tl.set([pls[1], pls[2]], { autoAlpha: 0 }, 0);
+  [[0, 1, tP1], [1, 2, tP2]].forEach(([a, b, t]) => {
+    tl.to(pls[a], { autoAlpha: 0, y: -P(16), duration: 0.25, ease: "power2.in" }, t + 0.1);
+    tl.fromTo(pls[b], { autoAlpha: 0, y: P(16) }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t + 0.3);
+  });
   const stamp = el(`<div style="position:absolute;left:${P(560)};top:${P(960)};z-index:12;display:flex;align-items:center;gap:${P(12)};white-space:nowrap;background:${C};color:#000;font-family:'Syne Variable';font-weight:800;font-size:${P(54)};letter-spacing:-.02em;padding:${P(20)} ${P(34)};border-radius:${P(24)};rotate:-8deg;box-shadow:0 20px 40px -10px #000">${V.icon("circle-check", P(54), "#000")}Validé</div>`, s4);
   sfx(at(3, "validée") + 0.12, "declencheur-03.mp3", 0.32);
   tl.fromTo(stamp, { scale: 2.2, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: "back.out(1.5)" }, at(3, "validée") - 0.08);

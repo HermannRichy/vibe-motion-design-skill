@@ -128,8 +128,10 @@ def main():
 
     if not mixes:
         sys.exit("Rien a mixer.")
+    lufs = float(cfg.get("loudness", -14))  # volume final : -14 LUFS, la norme des réseaux sociaux
     chains.append(f"{''.join(mixes)}amix=inputs={len(mixes)}:normalize=0:dropout_transition=0,"
-                  f"atrim=0:{dur},alimiter=limit=0.9:level=disabled,afade=t=out:st={max(0, dur - 0.6)}:d=0.6[out]")
+                  f"atrim=0:{dur},loudnorm=I={lufs}:TP=-1.5:LRA=11,aresample={SR},"
+                  f"alimiter=limit=0.9:level=disabled,afade=t=out:st={max(0, dur - 0.6)}:d=0.6[out]")
     out = P(cfg.get("sortie", "mix.m4a"))
     tmp = out + ".tmp.m4a"
     cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(chains), "-map", "[out]",
