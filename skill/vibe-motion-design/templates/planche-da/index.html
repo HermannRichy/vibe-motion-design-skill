@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Planche DA</title>
+<link rel="stylesheet" href="../scene/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}body{background:#1a1a1a;display:flex;gap:40px;padding:40px;font-family:system-ui}
+.c{flex:1;border-radius:28px;padding:60px 56px;display:flex;flex-direction:column;overflow:hidden}
+.tag{font-size:20px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.7}
+.big{margin-top:60px;line-height:.88}
+.p{margin-top:30px;font-size:23px;line-height:1.5;max-width:640px}
+.fig{margin-top:40px;display:flex;gap:20px}
+.box{border-radius:18px;padding:20px;flex:1}
+.lab{font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:8px;opacity:.75}
+.fonts{margin-top:26px;font-size:18px;opacity:.75}
+.sw{display:flex;gap:12px;margin-top:auto;padding-top:26px}
+.s{flex:1;height:140px;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;font-weight:600}
+</style></head><body>
+<script src="directions.js"></script>
+<script>
+const lum = (h) => { const n = parseInt(h.slice(1), 16); const r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299*r + 0.587*g + 0.114*b) / 255; };
+const ink = (h) => lum(h) > .55 ? "#111" : "#F5F5F3";
+for (const d of window.DIRECTIONS) {
+  const c = d.couleurs, t = d.titre;
+  const words = (window.PROJET || "Titre").split(" ");
+  const last = words.pop();
+  const q = (x) => String(x).replace(/"/g, "'");
+  const ts = `font-family:${q(t.famille)};font-weight:${t.graisse};font-size:${t.taille}px;letter-spacing:${t.interlettrage};text-transform:${t.casse};${t.largeur ? "font-stretch:" + t.largeur + ";" : ""}`;
+  const accentWord = t.italiqueAccent ? `<i style="color:${c.accent}">${last}</i>` : `<span style="color:${c.accent}">${last}</span>`;
+  const sw = [["Fond", c.fond], ["Surface", c.surface], ["Encre", c.encre], ["Accent", c.accent], ["Accent 2", c["accent-2"]], ...(d.extra || []).map(e => [e.nom, e.hex])]
+    .filter(([, h]) => h).map(([n, h]) => `<div class="s" style="background:${h};color:${ink(h)};box-shadow:inset 0 0 0 2px #0002">${n}<br>${h.toUpperCase()}</div>`).join("");
+  document.body.insertAdjacentHTML("beforeend", `<div class="c" style="background:${c.fond};color:${c.encre};font-family:${q(d.texte)}">
+    <div class="tag">Direction ${d.nom}</div>
+    <div class="big" style="${ts}">${words.join(" ")}${words.length ? "<br>" : ""}${accentWord}</div>
+    <div class="p">${d.ambiance}</div>
+    <div class="fig">
+      <div class="box" style="background:${c["accent-2"] || c.surface};color:${ink(c["accent-2"] || c.surface)}"><div class="lab">Courbe ease-in-out</div>
+        <svg viewBox="0 0 200 120" width="100%"><path d="M10 110 H190 M10 110 V10" stroke="currentColor" stroke-opacity=".25"/><path d="M10 110 C 90 110, 110 10, 190 10" fill="none" stroke="${c.accent}" stroke-width="5" stroke-linecap="round"/></svg></div>
+      <div class="box" style="background:${c.accent};color:${ink(c.accent)}"><div class="lab">Écran clé</div>
+        <div style="background:${c.surface};color:${ink(c.surface)};border-radius:14px;height:118px;padding:12px;${ts}font-size:${Math.round(t.taille*0.22)}px;line-height:.98">Le message,<br><span style="color:${c.accent}">en grand.</span></div></div>
+    </div>
+    <div class="fonts">${d.policesLegende}</div>
+    <div class="sw">${sw}</div></div>`);
+}
+window.DURATION = 0.1; window.seek = () => {};
+window.READY = document.fonts.ready.then(() => true);
+</script></body></html>

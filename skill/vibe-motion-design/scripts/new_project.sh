@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Cree un dossier de projet video pret a l'emploi.
 #   bash new_project.sh ~/videos/ma-pub
-# Contenu : scene/ (page d'animation + polices + GSAP), medias/, sons/, sortie/, reperes.json
+# Contenu : scene/ (page d'animation + polices + GSAP), planche-da/ (propositions de DA), medias/, sons/, sortie/, reperes.json
 # Installe les dependances (pnpm si present, sinon npm) et verifie ffmpeg et Chrome.
 set -euo pipefail
 KIT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${1:?Donner le dossier du projet}"
-mkdir -p "$DEST"/{scene/lib,medias,sons,sortie,planches}
+mkdir -p "$DEST"/{scene/lib,planche-da,medias,sons,sortie,planches}
 cp -n "$KIT"/templates/scene/{index.html,engine.js,design.js,scenes.js,timing.js,icons.js} "$DEST/scene/" 2>/dev/null || true
 cp -rn "$KIT/assets/fonts" "$DEST/scene/" 2>/dev/null || true
+cp -n "$KIT"/templates/planche-da/{index.html,directions.js} "$DEST/planche-da/" 2>/dev/null || true
 cp -n "$KIT"/assets/sons/* "$DEST/sons/" 2>/dev/null || true
 cp -n "$KIT/templates/reperes.json" "$DEST/reperes.json" 2>/dev/null || true
 cd "$DEST"

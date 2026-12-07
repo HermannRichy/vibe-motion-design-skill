@@ -1,4 +1,5 @@
-/* Animation du projet. Exemple fictif de 8,6 s qui applique les 4 regles d'or :
+/* Animation du projet. Exemple fictif de 8,6 s (structure uniquement : couleurs et polices viennent
+ * de design.js, rien n'est impose ici). Il applique les 4 regles d'or :
  *  1. ease-in-out partout (rien ne demarre ni ne s'arrete net), apparitions en back.out leger ;
  *  2. flou de mouvement : gere au rendu (sous-images), il suffit d'animer franchement ;
  *  3. raccords : la puce devient l'en-tete de l'ecran, le bouton devient le plan final ;

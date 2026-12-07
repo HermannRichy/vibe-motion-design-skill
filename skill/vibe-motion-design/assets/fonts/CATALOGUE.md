@@ -1,54 +1,69 @@
 # Catalogue des polices
 
-Toutes les polices de ce dossier sont sous licence SIL Open Font License 1.1 (fichier `OFL.txt` dans chaque sous-dossier). On peut les utiliser dans des vidéos commerciales et les redistribuer avec le kit. Elles se chargent avec `fonts.css`.
+Règle : une vidéo qui se démarque commence par une police de titre qui a du caractère. Les polices vues partout (Montserrat, Poppins, Space Grotesk, Inter, Arial, Outfit) ne portent jamais le titre d'une vidéo du kit. Elles restent possibles pour du texte courant si la marque les impose.
 
-## Polices incluses
+Toutes les polices de ce dossier sont sous licence SIL Open Font License 1.1 (fichier `OFL.txt` dans chaque sous-dossier) : usage commercial et redistribution autorisés. Chargement : `fonts.css`.
 
-| Famille (nom CSS) | Graisses | Rôle conseillé | Caractère |
+## Polices de titre qui se démarquent (incluses)
+
+| Famille (nom CSS) | Graisses | Caractère | Univers |
 |---|---|---|---|
-| Outfit Variable | 100 à 900 | Titre ou texte | Géométrique, ronde, amicale. Apps grand public, jeux, lifestyle. |
-| Space Grotesk Variable | 300 à 700 | Titre | Grotesque technique aux détails singuliers. Tech, crypto, SaaS. |
-| Space Mono | 400, 700 | Accent, chiffres | Mono rétro. Étiquettes, compteurs, code. |
-| JetBrains Mono Variable | 100 à 800 | Accent, chiffres | Mono lisible. Données, terminaux, prix. |
-| Archivo Variable | 100 à 900 | Titre | Grotesque dense et puissante. Pub, sport, annonces fortes. |
-| Montserrat Variable | 100 à 900 | Titre | Géométrique classique. Corporate, événementiel. |
-| Manrope Variable | 200 à 800 | Texte | Moderne et nette. Interfaces, fintech, sous-titres. |
-| Geist Variable | 100 à 900 | Texte | Neutre et précise. SaaS, produits tech. |
-| Geist Mono Variable | 100 à 900 | Accent | Compagnon mono de Geist. |
-| Fira Code Variable | 300 à 700 | Accent | Mono pour code à l'écran. |
-| Cormorant Garamond Variable | 300 à 700 | Titre | Serif élégante. Luxe, beauté, gastronomie, immobilier haut de gamme. |
-| Nunito Variable | 200 à 1000 | Texte, sous-titres | Arrondie et chaleureuse. Éducation, enfants, communauté. |
-| Plus Jakarta Sans Variable | 200 à 800 | Texte | Contemporaine, très propre. Startups, fintech, santé. |
-| Unbounded Variable | 200 à 900 | Titre | Large et expressive. Événements, musique, mode, jeunesse. |
-| Poppins | 400 à 800 | Texte ou titre | Géométrique très lisible. Polyvalente. |
-| Zen Kaku Gothic New | 400, 700, 900 | Titre (latin) | Grotesque japonaise sobre. Univers manga, culture pop asiatique. |
+| Syne Variable | 400 à 800 | Grotesque large et graphique, très affirmée en 800 | Agence, création, tech, culture |
+| Bricolage Grotesque Variable | 200 à 800, largeur 75 à 100 % | Grotesque expressive, superbe en version étroite et grasse | Afro moderne, food, culture, lifestyle |
+| Unbounded Variable | 200 à 900 | Large, ronde, futuriste | Événement, musique, jeunesse, web3 |
+| Anybody Variable | 100 à 900, largeur variable | De très étroite à très large, énergique | Sport, affiche, annonce forte |
+| Familjen Grotesk Variable | 400 à 700 | Grotesque aux détails singuliers | Mode, design, studio |
+| Instrument Serif (et italique) | 400 | Sérif élégante et condensée, italique superbe | Luxe, beauté, éditorial, immobilier |
+| Fraunces Variable | 100 à 900 | Sérif chaleureuse au caractère « vintage doux » | Artisanat, gastronomie, édition |
+| Gloock | 400 | Sérif à fort contraste | Mode, magazine, culture |
+| Young Serif | 400 | Sérif ronde et sympathique | Food, enfance, artisanat |
+| Dela Gothic One | 400 | Grotesque très grasse d'inspiration japonaise | Manga, jeux, culture pop |
+| Cormorant Garamond Variable | 300 à 700 | Garalde raffinée | Luxe discret, mariage, hôtellerie |
 
-## Associations éprouvées (titre + texte)
+## Polices de texte (incluses)
 
-- Space Grotesk + Manrope : tech, SaaS, fintech.
-- Archivo (800-900) + Geist : pub percutante, annonce produit.
-- Unbounded + Plus Jakarta Sans : événementiel, jeunesse.
-- Cormorant Garamond + Manrope : luxe, beauté, immobilier.
-- Outfit (800) + Outfit (500) : app grand public, une seule famille.
-- Montserrat + Nunito : institutionnel chaleureux, formation.
-- Geist + Geist Mono : produit tech minimaliste, chiffres en mono.
+| Famille | Graisses | Notes |
+|---|---|---|
+| Instrument Sans Variable | 400 à 700 | Très nette, compagne idéale d'Instrument Serif ou de Syne |
+| Schibsted Grotesk Variable | 400 à 900 | Lisible, un peu de personnalité |
+| Onest Variable | 100 à 900 | Moderne, excellente en petite taille |
+| Manrope Variable | 200 à 800 | Interfaces, sous-titres |
+| Plus Jakarta Sans Variable | 200 à 800 | Contemporaine, propre |
+| Geist Variable | 100 à 900 | Neutre et précise |
+| Nunito Variable | 200 à 1000 | Arrondie, chaleureuse (sous-titres grand public) |
 
-Règle : deux familles au maximum, plus une mono éventuelle pour les chiffres.
+## Polices à chiffres (incluses)
 
-## Polices Fontshare (gratuites, non incluses)
+JetBrains Mono, Geist Mono, Space Mono, Fira Code : compteurs, prix, données.
 
-Satoshi et Switzer sont gratuites pour un usage commercial, mais leur licence (ITF Free Font License) interdit de redistribuer les fichiers. Elles ne sont donc pas dans le kit. L'utilisateur les télécharge lui-même :
+## Associations conseillées (titre + texte)
 
-1. Aller sur https://www.fontshare.com/fonts/satoshi (ou /fonts/switzer).
+- Syne 800 + Satoshi (ou Instrument Sans) : agence, tech, création.
+- Bricolage Grotesque étroite 800 + Satoshi : afro moderne, culture, food.
+- Instrument Serif italique + Switzer (ou Instrument Sans) : luxe, beauté, éditorial.
+- Unbounded 700 + Onest : événement, musique, jeunesse.
+- Fraunces 600 + Schibsted Grotesk : artisanat, gastronomie.
+- Anybody étroite 900 + Geist : sport, annonce percutante.
+- Dela Gothic One + Onest : manga, jeux.
+
+Deux familles au maximum, plus une mono éventuelle pour les chiffres.
+
+## Polices Fontshare recommandées (gratuites, non incluses)
+
+Satoshi, Switzer, Clash Display, Cabinet Grotesk, General Sans, Zodiak, Erode, Sentient, Tanker, Boska, Panchang. Gratuites pour un usage commercial (ITF Free Font License), mais leur licence interdit de redistribuer les fichiers : l'utilisateur les télécharge lui-même.
+
+1. Aller sur https://www.fontshare.com/fonts/satoshi (remplacer « satoshi » par le nom voulu, en minuscules, avec des tirets).
 2. Cliquer sur « Download family ».
-3. Dézipper et envoyer à Claude le fichier `Satoshi-Variable.woff2` (dossier `Fonts/WEB/fonts`) ou `Satoshi-Variable.ttf` (dossier `Fonts/TTF`).
-
-Satoshi + Switzer, ou Satoshi seule en plusieurs graisses, donnent un rendu très premium.
+3. Dézipper et envoyer à Claude le fichier variable `.woff2` (dossier `Fonts/WEB/fonts`) ou `.ttf` (dossier `Fonts/TTF`).
 
 ## Polices de la charte du client
 
-Si le projet a déjà une charte, ses polices passent avant ce catalogue. Demander les fichiers (ttf, otf, woff2) ou, s'ils viennent de Google Fonts, le nom exact. Vérifier que le client a le droit de les utiliser en vidéo.
+Elles passent avant ce catalogue. Demander les fichiers (ttf, otf, woff2) ou le nom exact s'il s'agit d'une police Google. Vérifier que le client a le droit de les utiliser en vidéo.
 
-## Polices exclues
+## Génériques (incluses pour compatibilité, jamais en titre)
 
-Les polices trouvées dans des projets mais sous licence commerciale ou « usage personnel » (Gotham, Impact, et les polices décoratives téléchargées sur des sites de polices gratuites) ne sont pas incluses. Ne jamais les utiliser dans une vidéo commerciale sans licence achetée.
+Montserrat, Poppins, Space Grotesk, Outfit, Archivo, Zen Kaku Gothic New.
+
+## Exclues
+
+Polices sous licence commerciale ou « usage personnel » (Gotham, Impact, polices décoratives de sites de polices gratuites) : jamais dans une vidéo commerciale sans licence achetée.

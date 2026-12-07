@@ -11,13 +11,14 @@ skill/vibe-motion-design/        le skill (à ajouter à Claude)
                                  rendu, ressources externes, conformité
   scripts/                       align.py, render.mjs, mix.py, sheet.py, icons.mjs, audio_check.py,
                                  openverse.py, rushes.py, splice.py, new_project.sh
-  templates/scene/               page d'animation (moteur, style, calage, scènes d'exemple)
+  templates/planche-da/          planche de propositions de DA (2 ou 3 directions)
+  templates/scene/               page d'animation (moteur, style à remplir, calage, scènes d'exemple)
   templates/reperes.json         modèle de repères son
-  assets/fonts/                  16 familles libres (SIL OFL) + CATALOGUE.md
+  assets/fonts/                  28 familles libres (SIL OFL), dont des polices de titre distinctives, + CATALOGUE.md
   assets/sons/                   35 bruitages CC0 triés + sons.json
 guide/
-  GUIDE.md                       guide de la formation (méthode, prompts, erreurs fréquentes)
-  Vibe-Motion-Design-Guide.pdf   version PDF
+  Vibe-Motion-Design-Guide.pdf   guide de la formation, 40 pages illustrées
+  src/                           sources du guide (générateur HTML vers PDF)
 dist/vibe-motion-design.skill    le skill empaqueté, prêt à importer
 ```
 
@@ -26,7 +27,7 @@ dist/vibe-motion-design.skill    le skill empaqueté, prêt à importer
 Dans Claude, ouvrir les paramètres des compétences (skills) et importer `dist/vibe-motion-design.skill`. Puis démarrer une conversation : « Utilise le skill Vibe Motion Design, je veux une vidéo... ».
 
 Reconstruire le paquet après une modification : `bash build_skill.sh`.
-Reconstruire le PDF : `python3 guide/build_pdf.py` (Chrome et `playwright-core` requis).
+Reconstruire le PDF : `python3 guide/src/build.py` (Chrome et `playwright-core` requis ; Satoshi à placer dans `guide/src/fonts/`, téléchargée sur fontshare.com, licence non redistribuable).
 
 ## Environnement nécessaire (géré par Claude)
 

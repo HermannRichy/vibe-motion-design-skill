@@ -23,6 +23,13 @@ Tu produis une vidéo de qualité agence pour quelqu'un qui ne sait pas coder. L
 3. **Raccords** : jamais de coupe sèche. Un élément survit et devient le plan suivant.
 4. **Son pile sur l'image** : touchers, apparitions, bruitages et sous-titres tombent sur le mot prononcé (`V.at("mot")`).
 
+### La DA d'abord, toujours
+- Aucune image de production (écran clé, rendu, démo) avant que l'utilisateur ait validé la DA : palette par rôles, police de titre, police de texte, icônes. Pas même « pour montrer ».
+- Le template n'impose aucune police ni couleur. Tant que `DESIGN.valide` vaut `false` dans `scene/design.js`, chaque image porte le filigrane « DA À VALIDER ». Ne passer `valide` à `true` qu'après un « oui » explicite.
+- Projet existant : relever sa palette et ses polices réelles. Sinon : proposer 2 ou 3 directions sous forme de planche visuelle (`planche-da/`), chacune avec une police de titre qui se démarque et une palette décidée pour le projet. Montrer, ne pas décrire.
+- Police de titre : jamais une police vue partout (Montserrat, Poppins, Space Grotesk, Inter, Arial, Outfit). Choisir dans `assets/fonts/CATALOGUE.md` (Syne, Bricolage Grotesque, Unbounded, Anybody, Instrument Serif, Fraunces, Gloock...) ou Fontshare (Satoshi, Clash Display, Cabinet Grotesk...) fournie par l'utilisateur.
+- Palette : jamais prise au hasard ni « par défaut » (bleu standard, dégradé violet). Des rôles, une seule couleur d'accent forte, des teintes qui sortent du lot et collent au projet.
+
 ### Garde-fous anti « vidéo IA »
 - Aucun tiret cadratin (—) ni tiret demi-cadratin (–) utilisé comme ponctuation, nulle part : script, voix, sous-titres, textes à l'écran, légendes. Surtout pas au milieu des phrases. Remplacer par une virgule, deux-points, un point ou des parenthèses.
 - Pas de bulles de lumière floues, de dégradés néon, de glassmorphism ou de particules décoratives si la marque n'en utilise pas.
@@ -43,7 +50,7 @@ Demande le mode si ce n'est pas évident.
 ## Déroulé du mode A
 
 1. **Brief** : objectif, cible, plateforme, durée, ton, appel à l'action, marque ou non (vidéo sans logo possible). `references/01-brief-da.md`
-2. **Direction artistique** : récupérer la DA existante (lien, captures, charte, Figma, code) ou en créer une. Palette, polices (`assets/fonts/CATALOGUE.md`), formes, style d'icônes, personnalité du mouvement. Remplir `scene/design.js`. Envoyer une planche de style (rendu de la page avec les composants). **[VALIDATION]**
+2. **Direction artistique** : récupérer la DA existante (lien, captures, charte, Figma, code) ou proposer 2 à 3 directions sur une planche : remplir `planche-da/directions.js`, puis `node scripts/render.mjs --page planche-da/index.html --w 2760 --h 1330 --stills 0 --dir planches` et envoyer l'image. Après le choix : remplir `scene/design.js` (palette, polices, formes, icônes, mouvement) et le passer à `valide: true` seulement après le « oui ». **[VALIDATION]** `references/01-brief-da.md`
 3. **Script** : tableau « # | Voix | À l'écran », phrases courtes, une idée par phrase, mots clés marqués *ainsi*, scènes marquées `# nom`. Vérifier : aucun tiret cadratin. **[VALIDATION]** `references/02-voix-elevenlabs.md`
 4. **Création de la voix** (Voice Design ElevenLabs) : description de la voix adaptée à la cible (genre, âge, origine, accent, langue, timbre, ton, débit, qualité studio) + texte d'essai qui contient les mots difficiles du script. Donner les étapes exactes dans ElevenLabs. L'utilisateur écoute et garde la bonne. **[VALIDATION]**
 5. **Voix off** : texte final avec balises Eleven v3, réglages, étapes exactes. L'utilisateur génère et t'envoie le MP3.
@@ -77,6 +84,8 @@ Demande le mode si ce n'est pas évident.
 | `audio_check.py` | Qualité des sons : pic, écrêtage, bruit de fond. |
 | `openverse.py` | Sons, musiques, photos CC0 avec crédits. |
 | `rushes.py` | Fiche technique, cadence fixe, dérushage, coupe, recadrage visage, nettoyage audio, superposition. |
+
+La planche de DA (`templates/planche-da/`) : `directions.js` (2 ou 3 directions), rendue en une image à envoyer.
 
 La page d'animation (`templates/scene/`) : `design.js` (style du projet), `timing.js` (calage), `scenes.js` (animation, timeline GSAP en pause), `engine.js` (moteur, ne pas modifier). Paramètres d'URL : `w`, `h`, `alpha=1`, `guides=1` (zones sûres), `t=12.5`.
 

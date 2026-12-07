@@ -1,26 +1,31 @@
-/* Fichier de style du projet (rempli a l'etape « direction artistique »).
- * Toutes les valeurs viennent de la DA reelle du projet : site, app, charte, captures.
- * Ne jamais inventer une couleur ou une police qui n'est pas validee par l'utilisateur.
+/* Fichier de style du projet. AUCUNE valeur par défaut n'est imposée :
+ * tout vient de la DA validée par l'utilisateur (site, app, charte, captures, ou planche proposée).
+ *
+ * Tant que `valide` vaut false, chaque image rendue porte le filigrane « DA À VALIDER ».
+ * Ne passer `valide` à true qu'après le « oui » explicite de l'utilisateur sur la planche de style.
+ *
+ * Polices : choisir dans assets/fonts/CATALOGUE.md une police de titre qui se démarque
+ * (jamais Montserrat, Poppins, Space Grotesk, Inter, Arial, Outfit en titre).
  */
 window.DESIGN = {
-  nom: "Pocket (exemple fictif)",
+  valide: false,
+  nom: "",
   couleurs: {
-    fond: "#F4F2EE",      // fond principal
-    surface: "#FFFFFF",   // cartes, ecrans
-    encre: "#141414",     // texte principal
-    "encre-2": "#6B6B6B", // texte secondaire
-    accent: "#FF5A1F",    // UNE couleur d'accent, utilisee avec parcimonie
-    "accent-2": "#1F3BFF",// optionnelle, pour les graphiques
-    ligne: "rgba(20,20,20,.08)",
+    fond: "",       // fond principal
+    surface: "",    // cartes, écrans
+    encre: "",      // texte principal
+    "encre-2": "",  // texte secondaire
+    accent: "",     // UNE couleur d'accent, utilisée avec parcimonie
+    "accent-2": "", // optionnelle (graphiques, contrepoint)
+    ligne: "",      // filets, bordures
   },
   polices: {
-    titre: '"Space Grotesk Variable", sans-serif',
-    texte: '"Manrope Variable", sans-serif',
-    chiffres: '"JetBrains Mono Variable", monospace',
+    titre: "",      // ex. '"Syne Variable", sans-serif'
+    texte: "",      // ex. '"Satoshi", sans-serif' (fichier fourni par l'utilisateur) ou '"Instrument Sans Variable"'
+    chiffres: "",   // ex. '"JetBrains Mono Variable", monospace'
   },
-  forme: { rayon: 34, rayonPetit: 16, ombre: "0 40px 80px -30px rgba(20,20,20,.28)" },
-  icones: { bibliotheque: "tabler", style: "outline", trait: 1.75 },
-  // personnalite du mouvement : "vif" (app fun, sport), "pose" (finance, luxe), "equilibre"
-  mouvement: "equilibre",
+  forme: { rayon: 28, rayonPetit: 14, ombre: "" },
+  icones: { bibliotheque: "", style: "", trait: 1.75 }, // tabler | phosphor | lucide
+  mouvement: "",    // vif | equilibre | pose
   sousTitres: { style: "carte", position: 0.76 }, // carte | contour | surligne | aucun
 };

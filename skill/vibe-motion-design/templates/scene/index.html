@@ -5,12 +5,14 @@
 <title>Scene</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
+  /* Valeurs neutres de secours : la vraie DA vient de design.js (validée par l'utilisateur). */
   :root {
-    --fond: #F4F2EE; --surface: #FFFFFF; --encre: #141414; --encre-2: #5C5C5C;
-    --accent: #FF5A1F; --accent-2: #1F3BFF; --ligne: rgba(20,20,20,.08);
-    --police-titre: "Space Grotesk Variable", sans-serif; --police-texte: "Manrope Variable", sans-serif;
-    --police-chiffres: "JetBrains Mono Variable", monospace;
+    --fond: #E9E9E9; --surface: #FFFFFF; --encre: #1A1A1A; --encre-2: #6A6A6A;
+    --accent: #8A8A8A; --accent-2: #B5B5B5; --ligne: rgba(0,0,0,.08);
+    --police-titre: system-ui, sans-serif; --police-texte: system-ui, sans-serif; --police-chiffres: ui-monospace, monospace;
   }
+  .da-filigrane { position: absolute; inset: 0; z-index: 999; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  .da-filigrane span { transform: rotate(-24deg); font: 800 calc(var(--u) * 120)/1 system-ui, sans-serif; letter-spacing: .04em; color: rgba(255,0,60,.28); border: calc(var(--u) * 10) solid rgba(255,0,60,.28); padding: .2em .4em; border-radius: .2em; white-space: nowrap; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
   body.alpha, body.alpha #stage { background: transparent !important; }

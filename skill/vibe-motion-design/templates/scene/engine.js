@@ -17,7 +17,7 @@
 
   // ---------- tokens de design -> variables CSS ----------
   const c = D.couleurs || {};
-  const set = (k, v) => v != null && root.style.setProperty(k, v);
+  const set = (k, v) => v != null && v !== "" && root.style.setProperty(k, v);
   Object.entries(c).forEach(([k, v]) => set(`--${k}`, v));
   set("--police-titre", D.polices?.titre);
   set("--police-texte", D.polices?.texte);
@@ -29,6 +29,12 @@
   document.body.classList.add(orient);
   if (ALPHA) { document.body.classList.add("alpha"); root.style.background = "transparent"; }
   stage.style.width = W + "px"; stage.style.height = H + "px";
+  // garde-fou : tant que la DA n'est pas validée, chaque image le montre
+  if (D.valide !== true) {
+    const f = document.createElement("div"); f.className = "da-filigrane"; f.innerHTML = "<span>DA À VALIDER</span>";
+    stage.appendChild(f);
+    console.warn("DA non validée : passer DESIGN.valide à true après l'accord de l'utilisateur.");
+  }
   if (S !== 1) { stage.style.transform = `scale(${S})`; stage.style.transformOrigin = "0 0"; }
 
   // ---------- outils ----------

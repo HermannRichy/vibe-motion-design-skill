@@ -30,14 +30,20 @@ Si rien n'existe : créer une mini-DA (étape 4 ci-dessous) et la faire valider 
 Relever, puis écrire dans `design.js` :
 
 - **Couleurs par rôle** : fond, surface (cartes, écrans), encre (texte), encre secondaire, accent (une seule couleur forte), accent 2 éventuel pour les graphiques. Relever les valeurs exactes (pipette sur captures avec PIL si besoin), ne jamais les deviner.
-- **Polices** : titre, texte, chiffres. Si la police du projet n'est pas libre ou pas fournie, proposer la plus proche du catalogue (`assets/fonts/CATALOGUE.md`) et le dire.
+- **Polices** : titre, texte, chiffres. Si la police du projet n'est pas libre ou pas fournie, proposer la plus proche du catalogue (`assets/fonts/CATALOGUE.md`) et le dire. Jamais une police générique en titre.
 - **Formes** : rayon des angles (carré, doux, très arrondi), ombres (aucune, douce, marquée), bordures.
 - **Icônes** : quelle bibliothèque ressemble au projet (trait fin Tabler ou Lucide, Phosphor pour un style plus doux ou rempli). Une seule.
 - **Photos et illustrations** : vraies photos, illustrations plates, 3D, aucune.
 - **Personnalité du mouvement** : `vif` (app fun, sport, jeunesse), `equilibre` (la plupart des produits), `pose` (finance, luxe, santé).
 - **Style de sous-titres** : `carte`, `contour` ou `surligne`.
 
-## 4. Créer une palette quand il n'y en a pas
+## 4. Proposer des directions quand il n'y a pas de DA
+
+Montrer, ne pas décrire : 2 ou 3 directions sur une planche (`planche-da/directions.js` puis rendu de `planche-da/index.html`). Chaque direction a un nom, une ambiance en une phrase, une police de titre distinctive, une police de texte, une palette par rôles. Les directions doivent être réellement différentes (pas trois variantes du même bleu). L'utilisateur peut aussi en mixer deux ou donner sa propre palette et ses polices : on les prend telles quelles.
+
+Polices : jamais Montserrat, Poppins, Space Grotesk, Inter, Arial ou Outfit en titre (vues partout). Voir `assets/fonts/CATALOGUE.md`.
+
+## 5. Créer une palette
 
 - Partir du secteur et de la cible, pas d'une tendance.
 - Règle 60 / 30 / 10 : 60 % fond neutre, 30 % surfaces et texte, 10 % accent.
@@ -46,18 +52,18 @@ Relever, puis écrire dans `design.js` :
 - Contraste texte/fond suffisant pour les sous-titres (ratio 4,5 au minimum).
 - Proposer 2 palettes sous forme de planche (pastilles + exemple d'écran) et laisser choisir.
 
-## 5. Planche de style [VALIDATION]
+## 6. Planche de style [VALIDATION]
 
-Avant les écrans clés, rendre une image qui montre : palette, titre et texte dans les polices choisies, une carte, une puce avec icône, un bouton, un exemple de sous-titre avec mot clé. Rien ne s'anime avant le feu vert.
+Avant les écrans clés, rendre une image qui montre : palette, titre et texte dans les polices choisies, une carte, une puce avec icône, un bouton, un exemple de sous-titre avec mot clé. Rien ne s'anime avant le feu vert. Après le « oui », passer `valide: true` dans `scene/design.js` (sinon le filigrane « DA À VALIDER » reste sur chaque image).
 
-## 6. L'UI dans la vidéo
+## 7. L'UI dans la vidéo
 
 - Les écrans de l'app sont **reconstruits en HTML** d'après les captures, avec les vrais libellés, prix et noms. Chaque élément s'anime alors séparément (bouton qui s'enfonce, liste qui défile, chiffre qui monte).
 - Les écrans trop complexes restent en **capture réelle** (`<img>` dans l'écran du téléphone), avec des repères invisibles posés sur les boutons pour placer les touchers.
 - Les éléments d'habillage (puces, cartes, bandeaux, boutons) reprennent les formes et couleurs du projet.
 - Cadre de téléphone : générique (pas de marque), ou absent si le projet est un site web (fenêtre de navigateur générique, sans logo de navigateur).
 
-## 7. Vérification anti « vidéo IA »
+## 8. Vérification anti « vidéo IA »
 
 Avant d'envoyer une planche, vérifier :
 
